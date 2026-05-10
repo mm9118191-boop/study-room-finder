@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StudyRoom Finder</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">📚 StudyRoom</div>
+    <nav>
+      <button class="btn-outline" onclick="openModal()">+ Post a Room</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Find Your<br/><span class="accent">Study Tribe</span></h1>
+      <p>Join or create study rooms by subject. Online or in-person. Always free.</p>
+    </div>
+
+    <!-- SEARCH & FILTER -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by subject, e.g. Math, Python..." oninput="filterRooms()"/>
+      <select id="modeFilter" onchange="filterRooms()">
+        <option value="">All Modes</option>
+        <option value="online">🌐 Online</option>
+        <option value="offline">📍 In-Person</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- ROOM CARDS -->
+  <main>
+    <div class="section-title">
+      <h2>Open Study Rooms</h2>
+      <span id="roomCount" class="badge">0 rooms</span>
+    </div>
+    <div class="rooms-grid" id="roomsGrid">
+      <div class="empty-state">No rooms yet. Be the first to post one! 🚀</div>
+    </div>
+  </main>
+
+  <!-- MODAL: Post a Room -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2>Post a Study Room</h2>
+      <p class="modal-sub">Fill in the details and start learning together.</p>
+
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="hostName" placeholder="e.g. Alex"/>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" id="subject" placeholder="e.g. Calculus, Web Dev, Physics"/>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="description" placeholder="What will you study? Any requirements?"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Mode</label>
+        <select id="mode">
+          <option value="online">🌐 Online</option>
+          <option value="offline">📍 In-Person</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Location / Link</label>
+        <input type="text" id="location" placeholder="e.g. Zoom link or Library Room 3"/>
+      </div>
+      <div class="form-group">
+        <label>Study Time</label>
+        <input type="datetime-local" id="studyTime"/>
+      </div>
+      <div class="form-group">
+        <label>Max Members</label>
+        <input type="number" id="maxMembers" placeholder="e.g. 5" min="2" max="50"/>
+      </div>
+
+      <button class="btn-primary" onclick="postRoom()">🚀 Post Room</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
